@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tess-transit"
+version = "0.1.0"
+description = "Portable TESS transit detection and injection–recovery pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy>=1.23,<3", "scipy>=1.9,<2", "matplotlib>=3.6,<4"]
+
+[project.optional-dependencies]
+tess = ["lightkurve>=2.4,<3", "astropy>=5.3,<8"]
+test = ["pytest>=7,<10"]
+
+[project.scripts]
+tess-transit = "tess_transit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

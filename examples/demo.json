@@ -1,0 +1,20 @@
+{
+  "seed": 2026,
+  "min_period": 1.0,
+  "max_period": 10.0,
+  "durations": [0.08, 0.12, 0.18],
+  "radii": [1.0, 2.0, 4.0],
+  "periods": [2.0, 5.0, 9.0],
+  "trials": 4,
+  "null_trials": 8,
+  "synthetic_days": 27,
+  "synthetic_noise": 0.0004,
+  "synthetic_cadence": 0.005,
+  "bins": 1000,
+  "max_periods": 150,
+  "snr": 8.0,
+  "min_transits": 2,
+  "min_observed": 2,
+  "min_event_points": 2,
+  "duration": 0.12
+}
