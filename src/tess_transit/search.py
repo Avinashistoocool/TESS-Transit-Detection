@@ -41,6 +41,11 @@ def period_grid(min_period, max_period, baseline, frequency_step=0.0, max_period
         frequencies = np.linspace(1/max_period, 1/min_period, max_periods)
     if len(frequencies) < 2:
         frequencies = np.linspace(1/max_period, 1/min_period, 2)
+    # Integer-period anchors supplement frequency sampling, independently of any injection grid.
+    integers = np.arange(np.ceil(min_period), np.floor(max_period)+1)
+    if len(integers):
+        integers = integers[::max(1, int(np.ceil(len(integers)/max(1, max_periods//4))))]
+        frequencies = np.unique(np.r_[frequencies, 1/integers])
     return np.sort(1/frequencies)
 
 
