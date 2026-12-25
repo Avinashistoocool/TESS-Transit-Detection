@@ -82,7 +82,7 @@ class Config:
 def synthetic(config):
     rng = np.random.default_rng(config.seed)
     time = np.arange(0, config.synthetic_days, config.synthetic_cadence)
-    trend = 1 + 0.002*np.sin(2*np.pi*time/7.3) + 0.001*np.cos(2*np.pi*time/2.8)
+    trend = 1 + 0.002*np.sin(2*np.pi*time/7.3) + 0.001*np.cos(2*np.pi*time/12.8)
     flux = trend + rng.normal(0, config.synthetic_noise, len(time))
     error = np.full(len(time), config.synthetic_noise)
     # A downlink-like gap; this is not bridged by flattening.

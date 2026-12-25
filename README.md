@@ -21,7 +21,7 @@ For real downloads (network and MAST access required): `python -m pip install -e
 python -m tess_transit demo --config examples/demo.json --output examples/demo
 ```
 
-A 27-day synthetic single-sector curve, 0.005-day cadence, realistic 400 ppm white noise, slow variability (including a 2.8-day component) and a downlink-like gap; its 2.5-day flattening window suppresses that variability. The configured demonstration runs 36 injected trials plus 8 null trials (3 radii × 3 periods × 4 trials); no TESS access is needed. It is a smoke test, **not** a statistical claim. For a scientific grid, use hundreds of trials per cell, appropriate cadence/noise, and a realistic target-specific duration and exposure. The demo produces `recovery.png`, `recovery_observable.png`, `example_phase.png` when a recovery exists, `recovery.csv`, `trials.csv`, `null.csv`, and `report.json`. `examples/demo/` is generated and ignored by Git.
+A 27-day synthetic single-sector curve, 0.005-day cadence, realistic 400 ppm white noise, slow variability (7.3- and 12.8-day components) and a downlink-like gap; its 2.5-day flattening window suppresses that variability. The configured demonstration runs 36 injected trials plus 8 null trials (3 radii × 3 periods × 4 trials); no TESS access is needed. It is a smoke test, **not** a statistical claim. For a scientific grid, use hundreds of trials per cell, appropriate cadence/noise, and a realistic target-specific duration and exposure. The demo produces `recovery.png`, `recovery_observable.png`, `example_phase.png` when a recovery exists, `recovery.csv`, `trials.csv`, `null.csv`, and `report.json`. `examples/demo/` is generated and ignored by Git.
 
 ## Real TESS detection / injection
 
