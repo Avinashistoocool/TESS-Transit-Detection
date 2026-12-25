@@ -16,5 +16,6 @@
   "min_transits": 2,
   "min_observed": 2,
   "min_event_points": 2,
+  "flatten_window": 2.5,
   "duration": 0.12
 }
