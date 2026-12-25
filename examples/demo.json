@@ -12,7 +12,7 @@
   "synthetic_cadence": 0.005,
   "bins": 1000,
   "max_periods": 150,
-  "snr": 8.0,
+  "snr": 11.0,
   "min_transits": 2,
   "min_observed": 2,
   "min_event_points": 2,
