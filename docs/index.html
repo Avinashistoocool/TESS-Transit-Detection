@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="TESS Transit Detection & Injection–Recovery: an interactive Python exoplanet-search completeness project. Explore a synthetic transit, recovery grid and scientific limitations.">
+  <title>TESS Transit Detection | A search for what we can actually see</title>
+  <link rel="icon" href="images/orbit-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" id="top">
+    <a class="wordmark" href="#top"><span class="logo" aria-hidden="true">✳</span><span>TESS<span class="wordmark-accent"> / LAB</span></span></a>
+    <nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#results">Results</a><a href="#method">Method</a><a href="https://github.com/Avinashistoocool/TESS-Transit-Detection" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> EXOPLANET SEARCH / INJECTION–RECOVERY</p>
+        <h1 id="hero-title">What can we <em>actually</em> <span>see?</span></h1>
+        <p class="lead">A little planet crosses a distant star. The light dips. But can our pipeline tell the difference between a real signal and noise?</p>
+        <p class="intro">This Python project searches TESS light curves and measures which planet sizes and orbital periods it recovers. The interactive sky is an illustration; the bundled results are <strong>synthetic</strong>, not real TESS observations.</p>
+        <div class="actions"><a class="button primary" href="#results">Explore the results <span aria-hidden="true">↘</span></a><a class="button secondary" href="https://github.com/Avinashistoocool/TESS-Transit-Detection#readme" target="_blank" rel="noreferrer">Read the README <span aria-hidden="true">↗</span></a></div>
+        <p class="micro"><span></span> INDEPENDENT PROJECT / NO OFFICIAL NASA AFFILIATION</p>
+      </div>
+      <div class="hero-visual">
+        <div class="visual-label"><span><i></i> ORBITAL OBSERVATORY / 01</span><span>ILLUSTRATION • NOT TO SCALE</span></div>
+        <div class="orbit-stage" id="orbit-stage" role="img" aria-label="Stylized star with a planet crossing an inclined orbital ring, an illustrative transit rather than an actual TESS observation">
+          <div class="stars" aria-hidden="true"></div><div class="halo" aria-hidden="true"></div>
+          <div class="orbit orbit-back" aria-hidden="true"></div><div class="orbit orbit-front" aria-hidden="true"></div>
+          <div class="planet-track" aria-hidden="true"><div class="planet"><span></span></div></div>
+          <div class="star" aria-hidden="true"><span></span></div>
+          <div class="crosshair crosshair-one" aria-hidden="true"></div><div class="crosshair crosshair-two" aria-hidden="true"></div>
+          <div class="visual-coordinate coordinate-one" aria-hidden="true">RA / 00h 00m</div><div class="visual-coordinate coordinate-two" aria-hidden="true">DEC / +00° 00′</div>
+        </div>
+        <div class="visual-bottom"><div><span class="dot"></span> SYNTHETIC TRANSIT <small>Conceptual orbit • not to scale</small></div><button id="motion-toggle" type="button" aria-pressed="false" hidden>Pause motion</button></div>
+        <noscript><p class="noscript">The orbital illustration is static when JavaScript is unavailable.</p></noscript>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Synthetic demo verification statistics">
+      <div><strong>36</strong><span>INJECTED SIGNALS</span><small>3 radii × 3 periods × 4 trials</small></div>
+      <div><strong>08</strong><span>NULL TRIALS</span><small>Residual shuffling, not real data</small></div>
+      <div><strong>12</strong><span>TESTS PASSING</span><small>Transit, BLS, injection and metrics</small></div>
+      <div><strong>00</strong><span>DEMO FALSE POSITIVES</span><small>8 trials do not calibrate a rate</small></div>
+    </section>
+
+    <section class="section mission" id="mission" aria-labelledby="mission-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> 01 / THE QUESTION</p><h2 id="mission-title">Finding a planet is <em>not the same</em> as knowing what you missed.</h2></div>
+      <div class="mission-copy"><p>Known planets make useful sanity checks, but they cannot tell us the limits of a search. Injection–recovery asks a different question: if a synthetic planet were present, would this exact pipeline recover it?</p><p>The project uses PDCSAP data, quality masking, sector-aware flattening and weighted Box Least Squares (BLS). It records observability, matching, diagnostics and false-positive controls separately. It is a single-target completeness tool, not a planet-occurrence survey.</p><a class="text-link" href="https://github.com/Avinashistoocool/TESS-Transit-Detection#readme" target="_blank" rel="noreferrer">Read the scientific scope <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="section results" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> 02 / THE SIGNAL</p><h2 id="results-title">A small grid.<br><em>A big distinction.</em></h2><p>These are original outputs from the offline demo, not real TESS observations. Each cell below contains four trials; zero recovery does not prove zero sensitivity.</p></div>
+      <div class="plots"><figure><div class="figure-title"><span>01 / RECOVERY MAP</span><span>SYNTHETIC</span></div><img src="images/recovery.png" alt="Synthetic heatmap: 4 Earth radii recover 4 of 4 at 2, 5 and 9 days; 2 Earth radii recover 3 of 4 at 2 days; other cells recover 0 of 4" width="980" height="630" loading="lazy"><figcaption>All-trial recovery across radius and period. The 4-Earth-radius cells recover 4/4 at 2, 5 and 9 days.</figcaption></figure><figure><div class="figure-title"><span>02 / PHASE FOLD</span><span>SYNTHETIC</span></div><img src="images/example_phase.png" alt="Synthetic phase fold and time series for a recovered injected 9-day transit with three events and SNR about 24.8" width="1120" height="980" loading="lazy"><figcaption>A recovered injected 9-day example: three events, with a shaded transit window and phase-binned median.</figcaption></figure></div>
+      <p class="result-note">The demo also reports 0/8 null false positives at SNR 11. With only eight trials this is <strong>not</strong> a calibrated false-alarm probability or a scientific completeness curve.</p>
+    </section>
+
+    <section class="section method" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> 03 / UNDER THE HOOD</p><h2 id="method-title">Same search.<br><em>Different controls.</em></h2><p>The same flattening, BLS search and threshold run for injected signals and null controls. Geometric transit probability is recorded separately, not multiplied into recovery.</p></div>
+      <div class="steps"><article><span>01</span><div><h3>Prepare the light curve</h3><p>Mask quality flags and nonfinite values; flatten within sectors and preserve gaps. Stitch only compatible adjacent sectors when justified.</p></div></article><article><span>02</span><div><h3>Inject &amp; search</h3><p>Sample deterministic epochs and impact parameters; inject exposure-integrated box or trapezoid transits, then search for period, epoch and duration.</p></div></article><article><span>03</span><div><h3>Measure &amp; report</h3><p>Compare matches and odd/even depths. Report observability, Wilson intervals and false positives; do not treat SNR as a false-alarm probability.</p></div></article></div>
+    </section>
+
+    <section class="section limits" aria-labelledby="limits-title"><div><p class="eyebrow"><span></span> 04 / LIMITS &amp; REFERENCES</p><h2 id="limits-title">What this <em>doesn’t claim.</em></h2><p>No real TESS data were fetched for this repository. No occurrence rates, official NASA affiliation, full limb-darkening, crowding/dilution, multi-planet subtraction or astrophysical false-positive modeling is claimed. Null trials shuffle empirical residuals; they are not a replacement for target vetting or correlated-noise modeling.</p></div><div class="references"><p>Selected references / further reading</p><a href="https://doi.org/10.1117/1.JATIS.1.1.014003" target="_blank" rel="noreferrer">Ricker et al. (2015) · TESS mission <span>↗</span></a><a href="https://doi.org/10.1051/0004-6361:20020802" target="_blank" rel="noreferrer">Kovács, Zucker &amp; Mazeh (2002) · BLS <span>↗</span></a><a href="https://doi.org/10.1088/0004-637X/810/2/95" target="_blank" rel="noreferrer">Christiansen et al. (2015) · Injection–recovery <span>↗</span></a><a href="https://archive.stsci.edu/tess/" target="_blank" rel="noreferrer">STScI / MAST · TESS archive <span>↗</span></a><a href="https://github.com/Avinashistoocool/TESS-Transit-Detection#references" target="_blank" rel="noreferrer">Full references &amp; software citations <span>↗</span></a></div></section>
+    <section class="end" aria-label="Project links"><div><p class="eyebrow"><span></span> BUILT TO BE QUESTIONED.</p><h2>Look a little <em>closer.</em></h2></div><div><a class="button primary" href="https://github.com/Avinashistoocool/TESS-Transit-Detection" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Avinashistoocool/TESS-Transit-Detection#quick-start" target="_blank" rel="noreferrer">Run it yourself <span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer><a class="wordmark" href="#top"><span class="logo" aria-hidden="true">✳</span><span>TESS<span class="wordmark-accent"> / LAB</span></span></a><p>Independent Python project • MIT license • Original synthetic visuals</p><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

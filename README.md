@@ -2,7 +2,7 @@
 
 **Measure which planet sizes and orbital periods a transit-search pipeline actually recovers.** This portable Python 3.10+ command-line project searches NASA TESS PDCSAP light curves with Box Least Squares (BLS), runs deterministic injection–recovery and null controls, and reports detection completeness and false positives as CSV, JSON and plots. An offline synthetic demo runs without downloads. **No real TESS light curve was fetched or analyzed for this repository; all bundled plots are synthetic.** This is an independent project, not an official NASA or TESS product. [Mission overview][mission] · [Archive][mast] · [BLS reference][bls]
 
-[Quick start](#quick-start) · [Example outputs](#example-outputs-synthetic) · [Real TESS data](#real-tess-data) · [Methods and limitations](#methods-and-limitations) · [References](#references)
+[Interactive project showcase](https://avinashistoocool.github.io/TESS-Transit-Detection/) · [Quick start](#quick-start) · [Example outputs](#example-outputs-synthetic) · [Real TESS data](#real-tess-data) · [Methods and limitations](#methods-and-limitations) · [References](#references)
 
 ![Original workflow illustration: TESS or CSV input, sector masking and flattening, BLS search, diagnostic outputs, and injection and null controls feeding recovery reports](docs/images/workflow.svg)
 
