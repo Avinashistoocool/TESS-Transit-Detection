@@ -56,6 +56,15 @@ def test_showcase_labels_and_accessibility():
     assert 'https://doi.org/10.1051/0004-6361:20020802' in html
 
 
+def test_showcase_sitemap_and_robots():
+    base = 'https://avinashistoocool.github.io/TESS-Transit-Detection/'
+    sitemap = ET.parse(DOCS / 'sitemap.xml').getroot()
+    namespace = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    assert sitemap.tag == namespace + 'urlset'
+    assert [loc.text for loc in sitemap.iter(namespace + 'loc')] == [base]
+    assert 'Sitemap: ' + base + 'sitemap.xml' in (DOCS / 'robots.txt').read_text(encoding='utf-8')
+
+
 def test_pages_workflow_and_project_relative_assets():
     workflow = (ROOT / '.github/workflows/pages.yml').read_text(encoding='utf-8')
     for action in ('actions/configure-pages@v5', 'actions/upload-pages-artifact@v3', 'actions/deploy-pages@v4'):
