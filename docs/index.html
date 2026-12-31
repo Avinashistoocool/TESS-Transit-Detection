@@ -8,13 +8,16 @@
   <title>TESS Transit Detection | A search for what we can actually see</title>
   <link rel="icon" href="images/orbit-icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="showcase.css">
+  <link rel="stylesheet" href="science.css">
   <script src="showcase.js" defer></script>
+  <script src="science.js" defer></script>
+  <script src="recovery.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="topbar" id="top">
     <a class="wordmark" href="#top"><span class="logo" aria-hidden="true">✳</span><span>TESS<span class="wordmark-accent"> / LAB</span></span></a>
-    <nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#results">Results</a><a href="#method">Method</a><a href="https://github.com/Avinashistoocool/TESS-Transit-Detection" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#mission">Mission</a><a href="#lab">Interactive lab</a><a href="#results">Results</a><a href="#method">Method</a><a href="https://github.com/Avinashistoocool/TESS-Transit-Detection" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -41,10 +44,27 @@
       </div>
     </section>
 
+    <section class="section lab" id="lab" aria-labelledby="lab-title">
+      <div class="lab-heading"><div><p class="eyebrow"><span></span> INTERACTIVE LAB / 01</p><h2 id="lab-title">Change the planet.<br><em>Watch the signal.</em></h2></div><p>This on-the-fly geometric illustration is separate from the measured Python demo below. It uses a fixed 0.12-day duration and uniform stellar brightness; it is not a BLS detector or real TESS data.</p></div>
+      <div class="lab-grid">
+        <div class="lab-panel"><div class="lab-title"><span>01 / ORBIT &amp; CONTROLS</span><span>ILLUSTRATIVE / NOT TO SCALE</span></div>
+          <canvas id="orbit-canvas" class="lab-canvas" role="img" aria-label="Interactive inclined orbit with a star and planet; the controls change radius, period and impact">An inclined orbit and star; use the controls below to change the modeled transit.</canvas>
+          <div class="control-list"><div><label for="radius">Planet radius <output id="radius-value" for="radius">2.0 R⊕</output></label><input id="radius" type="range" min="1" max="8" step="0.5" value="2"><small>Earth radii; larger planets block more light.</small></div><div><label for="period">Orbital period <output id="period-value" for="period">5.0 d</output></label><input id="period" type="range" min="1" max="12" step="0.5" value="5"><small>Days; changes geometry and timeline scale, not the fixed duration.</small></div><div><label for="impact">Impact parameter <output id="impact-value" for="impact">0.30</output></label><input id="impact" type="range" min="0" max="1.2" step="0.05" value="0.3"><small>Sky-projected center separation in stellar radii; above 1 is grazing or misses.</small></div></div>
+        </div>
+        <div class="lab-panel"><div class="lab-title"><span>02 / SYNCHRONIZED LIGHT CURVE</span><span id="transit-status">IN TRANSIT</span></div>
+          <canvas id="light-chart" class="lab-chart" role="img" aria-label="Illustrative relative flux versus orbital phase. The vertical marker is synchronized to the orbit; a shaded band marks the transit duration.">Relative flux versus orbital phase, synchronized to the orbit.</canvas>
+          <div class="timeline"><label for="scrub">Scrub orbital phase (−½ to +½ orbit)</label><input id="scrub" type="range" min="-500" max="500" step="1" value="0"><div class="timeline-actions"><button id="play" type="button" aria-pressed="false">Play</button><button id="reset" type="button">Reset</button><output id="time" for="scrub">0.000 d from transit center</output></div></div>
+          <div class="metrics"><div><span>RELATIVE FLUX</span><strong id="flux">—</strong></div><div><span>CURRENT DEPTH</span><strong id="depth">—</strong></div><div><span>FIXED DURATION</span><strong id="duration">0.12 d (2.9 h)</strong></div><div><span>GEOMETRIC PRIOR</span><strong id="geometry">—</strong></div></div>
+        </div>
+      </div>
+      <p class="lab-note">The geometric prior is the probability of a transit for a circular orbit, separate from measured recovery; it uses solar stellar mass/radius. The offline demo sampled impact only from 0 to 0.95. This browser model is illustrative; it does not include noise, limb darkening or a detection algorithm.</p>
+      <noscript><p class="lab-fallback">JavaScript is disabled: the <a href="images/recovery.png">synthetic recovery heatmap</a> and <a href="images/example_phase.png">phase-fold image</a> remain available below. The interactive simulation needs JavaScript.</p></noscript>
+    </section>
+
     <section class="stats" aria-label="Synthetic demo verification statistics">
       <div><strong>36</strong><span>INJECTED SIGNALS</span><small>3 radii × 3 periods × 4 trials</small></div>
       <div><strong>08</strong><span>NULL TRIALS</span><small>Residual shuffling, not real data</small></div>
-      <div><strong>12</strong><span>TESTS PASSING</span><small>Transit, BLS, injection and metrics</small></div>
+      <div><strong>12</strong><span>CORE TESTS PASSING</span><small>Transit, BLS, injection and metrics; separate site tests added</small></div>
       <div><strong>00</strong><span>DEMO FALSE POSITIVES</span><small>8 trials do not calibrate a rate</small></div>
     </section>
 
@@ -56,6 +76,7 @@
     <section class="section results" id="results" aria-labelledby="results-title">
       <div class="section-heading"><p class="eyebrow"><span></span> 02 / THE SIGNAL</p><h2 id="results-title">A small grid.<br><em>A big distinction.</em></h2><p>These are original outputs from the offline demo, not real TESS observations. Each cell below contains four trials; zero recovery does not prove zero sensitivity.</p></div>
       <div class="plots"><figure><div class="figure-title"><span>01 / RECOVERY MAP</span><span>SYNTHETIC</span></div><img src="images/recovery.png" alt="Synthetic heatmap: 4 Earth radii recover 4 of 4 at 2, 5 and 9 days; 2 Earth radii recover 3 of 4 at 2 days; other cells recover 0 of 4" width="980" height="630" loading="lazy"><figcaption>All-trial recovery across radius and period. The 4-Earth-radius cells recover 4/4 at 2, 5 and 9 days.</figcaption></figure><figure><div class="figure-title"><span>02 / PHASE FOLD</span><span>SYNTHETIC</span></div><img src="images/example_phase.png" alt="Synthetic phase fold and time series for a recovered injected 9-day transit with three events and SNR about 24.8" width="1120" height="980" loading="lazy"><figcaption>A recovered injected 9-day example: three events, with a shaded transit window and phase-binned median.</figcaption></figure></div>
+      <div class="explorer"><div class="explorer-panel"><h3>Explore the measured grid</h3><p>Click a cell (or use arrow keys). These are the 36 real executions of the offline Python demo, not values generated by the browser illustration.</p><div class="recovery-grid" id="recovery-grid" hidden aria-label="Measured recovery: columns are orbital periods in days; rows are planet radii in Earth radii"><span>R⊕ / d</span><span>2 d</span><span>5 d</span><span>9 d</span><span>1 R⊕</span><span>2 R⊕</span><span>4 R⊕</span></div><noscript><p>The static heatmap above shows all nine measured cells.</p></noscript></div><div class="explorer-panel cell-details" id="cell-details" hidden aria-live="polite"><h3 data-cell>4 R⊕ / 9 d</h3><strong data-fraction></strong><dl><dt>Wilson 95% interval</dt><dd data-interval></dd><dt>Observability</dt><dd data-observed></dd><dt>Geometry</dt><dd data-geometry></dd><dt>Null controls (global)</dt><dd data-null></dd></dl><p data-explanation></p><table class="trial-table"><caption>Measured trials: SNR is for the detected candidate; recovery additionally requires a matching period and epoch.</caption><thead><tr><th scope="col">Trial</th><th scope="col">Events</th><th scope="col">SNR</th><th scope="col">Accepted</th><th scope="col">Recovered</th></tr></thead><tbody></tbody></table></div></div>
       <p class="result-note">The demo also reports 0/8 null false positives at SNR 11. With only eight trials this is <strong>not</strong> a calibrated false-alarm probability or a scientific completeness curve.</p>
     </section>
 
@@ -68,5 +89,604 @@
     <section class="end" aria-label="Project links"><div><p class="eyebrow"><span></span> BUILT TO BE QUESTIONED.</p><h2>Look a little <em>closer.</em></h2></div><div><a class="button primary" href="https://github.com/Avinashistoocool/TESS-Transit-Detection" target="_blank" rel="noreferrer">Explore the repository <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/Avinashistoocool/TESS-Transit-Detection#quick-start" target="_blank" rel="noreferrer">Run it yourself <span aria-hidden="true">↗</span></a></div></section>
   </main>
   <footer><a class="wordmark" href="#top"><span class="logo" aria-hidden="true">✳</span><span>TESS<span class="wordmark-accent"> / LAB</span></span></a><p>Independent Python project • MIT license • Original synthetic visuals</p><a href="#top">Back to top ↑</a></footer>
+<script id="recovery-data" type="application/json">{
+  "grid": [
+    {
+      "radius": 1.0,
+      "period": 2.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 0,
+      "recovered_observable": 0,
+      "observed_transits": 55,
+      "geometric_probability": 0.15106641296119433,
+      "recovery": 0.0,
+      "recovery_observable": 0.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.0,
+      "interval_high": 0.4898908364545973,
+      "observable_interval_low": 0.0,
+      "observable_interval_high": 0.4898908364545973
+    },
+    {
+      "radius": 1.0,
+      "period": 5.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 0,
+      "recovered_observable": 0,
+      "observed_transits": 18,
+      "geometric_probability": 0.0820114665235334,
+      "recovery": 0.0,
+      "recovery_observable": 0.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.0,
+      "interval_high": 0.4898908364545973,
+      "observable_interval_low": 0.0,
+      "observable_interval_high": 0.4898908364545973
+    },
+    {
+      "radius": 1.0,
+      "period": 9.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 0,
+      "recovered_observable": 0,
+      "observed_transits": 11,
+      "geometric_probability": 0.05542336726103733,
+      "recovery": 0.0,
+      "recovery_observable": 0.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.0,
+      "interval_high": 0.4898908364545973,
+      "observable_interval_low": 0.0,
+      "observable_interval_high": 0.4898908364545973
+    },
+    {
+      "radius": 2.0,
+      "period": 2.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 3,
+      "recovered_observable": 3,
+      "observed_transits": 56,
+      "geometric_probability": 0.1524372798633393,
+      "recovery": 0.75,
+      "recovery_observable": 0.75,
+      "observable_fraction": 1.0,
+      "interval_low": 0.30064184258240184,
+      "interval_high": 0.9544127391902995,
+      "observable_interval_low": 0.30064184258240184,
+      "observable_interval_high": 0.9544127391902995
+    },
+    {
+      "radius": 2.0,
+      "period": 5.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 0,
+      "recovered_observable": 0,
+      "observed_transits": 21,
+      "geometric_probability": 0.08275568757737124,
+      "recovery": 0.0,
+      "recovery_observable": 0.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.0,
+      "interval_high": 0.4898908364545973,
+      "observable_interval_low": 0.0,
+      "observable_interval_high": 0.4898908364545973
+    },
+    {
+      "radius": 2.0,
+      "period": 9.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 0,
+      "recovered_observable": 0,
+      "observed_transits": 12,
+      "geometric_probability": 0.05592631201423736,
+      "recovery": 0.0,
+      "recovery_observable": 0.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.0,
+      "interval_high": 0.4898908364545973,
+      "observable_interval_low": 0.0,
+      "observable_interval_high": 0.4898908364545973
+    },
+    {
+      "radius": 4.0,
+      "period": 2.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 4,
+      "recovered_observable": 4,
+      "observed_transits": 53,
+      "geometric_probability": 0.1551790136676292,
+      "recovery": 1.0,
+      "recovery_observable": 1.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.5101091635454027,
+      "interval_high": 1.0,
+      "observable_interval_low": 0.5101091635454027,
+      "observable_interval_high": 1.0
+    },
+    {
+      "radius": 4.0,
+      "period": 5.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 4,
+      "recovered_observable": 4,
+      "observed_transits": 21,
+      "geometric_probability": 0.0842441296850469,
+      "recovery": 1.0,
+      "recovery_observable": 1.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.5101091635454027,
+      "interval_high": 1.0,
+      "observable_interval_low": 0.5101091635454027,
+      "observable_interval_high": 1.0
+    },
+    {
+      "radius": 4.0,
+      "period": 9.0,
+      "trials": 4,
+      "observable": 4,
+      "recovered": 4,
+      "recovered_observable": 4,
+      "observed_transits": 12,
+      "geometric_probability": 0.056932201520637396,
+      "recovery": 1.0,
+      "recovery_observable": 1.0,
+      "observable_fraction": 1.0,
+      "interval_low": 0.5101091635454027,
+      "interval_high": 1.0,
+      "observable_interval_low": 0.5101091635454027,
+      "observable_interval_high": 1.0
+    }
+  ],
+  "null": {
+    "trials": 8,
+    "false_positives": 0,
+    "false_positive_rate": 0.0,
+    "interval_low": 0.0,
+    "interval_high": 0.32440756488388023
+  },
+  "trials": [
+    {
+      "trial": 0,
+      "radius": 1.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.02964707531282,
+      "impact": 0.6079175074293968,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 1,
+      "radius": 1.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 11.396591550937119,
+      "impact": 0.3519755007526456,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 2,
+      "radius": 1.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.478229212112797,
+      "impact": 0.7509923335606017,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 3,
+      "radius": 1.0,
+      "period": 2.0,
+      "observed_transits": 13,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.225697599167436,
+      "impact": 0.16848553223189622,
+      "detected_period": 7.233009708737865
+    },
+    {
+      "trial": 0,
+      "radius": 1.0,
+      "period": 5.0,
+      "observed_transits": 4,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.124590819728999,
+      "impact": 0.2833876289877908,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 1,
+      "radius": 1.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.296751894877364,
+      "impact": 0.8738576525104143,
+      "detected_period": 7.233009708737865
+    },
+    {
+      "trial": 2,
+      "radius": 1.0,
+      "period": 5.0,
+      "observed_transits": 4,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.149924076448544,
+      "impact": 0.7150954922251322,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 3,
+      "radius": 1.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.379769228845202,
+      "impact": 0.7846004954567914,
+      "detected_period": 7.233009708737865
+    },
+    {
+      "trial": 0,
+      "radius": 1.0,
+      "period": 9.0,
+      "observed_transits": 2,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.133907187239778,
+      "impact": 0.32187183064807373,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 1,
+      "radius": 1.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.168640511386823,
+      "impact": 0.21501640400123326,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 2,
+      "radius": 1.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.0910803717606,
+      "impact": 0.40936645765020985,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 3,
+      "radius": 1.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.107133411024659,
+      "impact": 0.012198458248466243,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 0,
+      "radius": 2.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 12.70718204885599,
+      "impact": 0.3469217610757718,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 1,
+      "radius": 2.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 12.808068271087965,
+      "impact": 0.5651225774557501,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 2,
+      "radius": 2.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.420658378877384,
+      "impact": 0.2849919285578923,
+      "detected_period": 7.1291866028708135
+    },
+    {
+      "trial": 3,
+      "radius": 2.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 13.069328991899807,
+      "impact": 0.8308928543325705,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 0,
+      "radius": 2.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 11.840327465526862,
+      "impact": 0.57637419285073,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 1,
+      "radius": 2.0,
+      "period": 5.0,
+      "observed_transits": 6,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.108463194940775,
+      "impact": 0.8994788014306659,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 2,
+      "radius": 2.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.964082470524556,
+      "impact": 0.4111246026389544,
+      "detected_period": 7.230502599653381
+    },
+    {
+      "trial": 3,
+      "radius": 2.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 11.945588720339968,
+      "impact": 0.3033747137067693,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 0,
+      "radius": 2.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 11.894306355641612,
+      "impact": 0.29812931089925154,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 1,
+      "radius": 2.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.064681304891707,
+      "impact": 0.6657988450258127,
+      "detected_period": 7.286063569682152
+    },
+    {
+      "trial": 2,
+      "radius": 2.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 13.370718058577818,
+      "impact": 0.46845480683563673,
+      "detected_period": 7.278436845778089
+    },
+    {
+      "trial": 3,
+      "radius": 2.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": false,
+      "snr": 12.41273598294866,
+      "impact": 0.1794610465167355,
+      "detected_period": 7.394540942928041
+    },
+    {
+      "trial": 0,
+      "radius": 4.0,
+      "period": 2.0,
+      "observed_transits": 13,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 45.611207315176166,
+      "impact": 0.5210589113933988,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 1,
+      "radius": 4.0,
+      "period": 2.0,
+      "observed_transits": 12,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 46.43605802417012,
+      "impact": 0.3535371009569884,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 2,
+      "radius": 4.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 49.1095060423754,
+      "impact": 0.4700881940212034,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 3,
+      "radius": 4.0,
+      "period": 2.0,
+      "observed_transits": 14,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 47.0816378656739,
+      "impact": 0.6418572617071419,
+      "detected_period": 2.0
+    },
+    {
+      "trial": 0,
+      "radius": 4.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 30.03809068563446,
+      "impact": 0.39545711084284296,
+      "detected_period": 5.0
+    },
+    {
+      "trial": 1,
+      "radius": 4.0,
+      "period": 5.0,
+      "observed_transits": 6,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 30.85527922994043,
+      "impact": 0.754329507736729,
+      "detected_period": 5.0
+    },
+    {
+      "trial": 2,
+      "radius": 4.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 30.765279640328618,
+      "impact": 0.3102174306207065,
+      "detected_period": 5.0
+    },
+    {
+      "trial": 3,
+      "radius": 4.0,
+      "period": 5.0,
+      "observed_transits": 5,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 32.25673657762176,
+      "impact": 0.08877363681988715,
+      "detected_period": 5.0
+    },
+    {
+      "trial": 0,
+      "radius": 4.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 20.09388589744417,
+      "impact": 0.9402493592052782,
+      "detected_period": 9.0
+    },
+    {
+      "trial": 1,
+      "radius": 4.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 21.257993802909226,
+      "impact": 0.3403196576618123,
+      "detected_period": 9.0
+    },
+    {
+      "trial": 2,
+      "radius": 4.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 21.06405389961467,
+      "impact": 0.2985262246569885,
+      "detected_period": 9.0
+    },
+    {
+      "trial": 3,
+      "radius": 4.0,
+      "period": 9.0,
+      "observed_transits": 3,
+      "observable": true,
+      "accepted": true,
+      "recovered": true,
+      "snr": 24.81152974111023,
+      "impact": 0.39574241419927836,
+      "detected_period": 9.003021148036252
+    }
+  ]
+}
+</script>
 </body>
 </html>

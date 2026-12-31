@@ -56,6 +56,23 @@ def test_showcase_labels_and_accessibility():
     assert 'https://doi.org/10.1051/0004-6361:20020802' in html
 
 
+def test_interactive_measured_data_matches_python_report():
+    import json
+    html = (DOCS / 'index.html').read_text(encoding='utf-8')
+    embedded = json.loads(re.search(r'<script id="recovery-data" type="application/json">(.*?)</script>', html, re.S).group(1))
+    exported = json.loads((DOCS / 'recovery-data.json').read_text(encoding='utf-8'))
+    assert embedded == exported
+    assert len(embedded['grid']) == 9 and len(embedded['trials']) == 36
+    assert embedded['null']['trials'] == 8 and embedded['null']['false_positives'] == 0
+    assert embedded['grid'][3]['recovered'] == 3
+    assert embedded['grid'][8]['recovered'] == 4
+    assert all(x['interval_low'] < x['interval_high'] for x in embedded['grid'])
+    assert 'id="radius"' in html and 'id="period"' in html and 'id="impact"' in html
+    assert 'id="scrub"' in html and 'id="play"' in html and 'id="reset"' in html
+    assert 'id="light-chart"' in html and 'id="orbit-canvas"' in html
+    assert 'id="recovery-grid"' in html
+
+
 def test_showcase_sitemap_and_robots():
     base = 'https://avinashistoocool.github.io/TESS-Transit-Detection/'
     sitemap = ET.parse(DOCS / 'sitemap.xml').getroot()
